@@ -117,6 +117,13 @@ macro_rules! standard_draw_param_methods {
 			new
 		}
 
+		/// Sets the alpha to use when drawing.
+		pub fn alpha(&self, alpha: f32) -> Self {
+			let mut new = self.clone();
+			new.color.alpha = alpha;
+			new
+		}
+
 		/// Sets the blend mode to use when drawing.
 		pub fn blend_mode(&self, blend_mode: $crate::graphics::BlendMode) -> Self {
 			let mut new = self.clone();

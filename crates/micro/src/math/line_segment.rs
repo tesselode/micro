@@ -13,6 +13,13 @@ pub struct LineSegment {
 }
 
 impl LineSegment {
+	pub fn new(start: impl Into<Vec2>, end: impl Into<Vec2>) -> Self {
+		Self {
+			start: start.into(),
+			end: end.into(),
+		}
+	}
+
 	/// The point halfway from the start to the end point.
 	pub fn midpoint(self) -> Vec2 {
 		(self.start + self.end) / 2.0

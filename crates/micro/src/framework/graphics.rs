@@ -89,7 +89,7 @@ impl GraphicsContext {
 			.formats
 			.iter()
 			.copied()
-			.find(|f| f.is_srgb())
+			.find(|f| f.has_srgb_suffix())
 			.unwrap_or(surface_capabilities.formats[0]);
 		let (width, height) = window.size();
 		let config = SurfaceConfiguration {

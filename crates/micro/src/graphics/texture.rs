@@ -273,6 +273,7 @@ impl Texture {
 				| TextureUsages::COPY_DST
 				| TextureUsages::RENDER_ATTACHMENT,
 			view_formats: &[],
+			texture_binding_view_dimension: None,
 		});
 		for (layer_index, layer) in pixels.into_iter().enumerate() {
 			queue.write_texture(

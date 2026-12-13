@@ -86,6 +86,7 @@ pub fn draw_egui_output(
 				);
 			}
 			egui::epaint::Primitive::Callback(_) => unimplemented!(),
+			egui::epaint::Primitive::Clear(_) => unimplemented!(),
 		}
 	}
 	for texture_id in output.textures_delta.free.drain() {
@@ -120,8 +121,8 @@ fn patch_textures(
 				.unwrap_or_default();
 			let bottom_right = top_left
 				+ uvec2(
-					delta[0].image.size()[0] as u32,
-					delta[0].image.size()[1] as u32,
+					delta[0].image.resolution()[0] as u32,
+					delta[0].image.resolution()[1] as u32,
 				);
 			if bottom_right.x >= texture.size().x || bottom_right.y >= texture.size().y {
 				*texture = texture.resized(micro, bottom_right);
@@ -348,7 +349,8 @@ fn egui_image_data_to_image_buffer(
 			image_data.height() as u32,
 			|x, y| {
 				image::Rgba(
-					color_image.pixels[coords_to_index(x, y, image_data.width() as u32)].to_array(),
+					color_image.pixels()[coords_to_index(x, y, image_data.width() as u32)]
+						.to_array(),
 				)
 			},
 		),

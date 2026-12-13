@@ -123,7 +123,7 @@ impl Canvas {
 			.graphics
 			.device
 			.poll(PollType::Wait {
-				submission_index: Some(submission),
+				submission_index: submission,
 				timeout: None,
 			})
 			.unwrap();

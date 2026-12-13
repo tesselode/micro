@@ -16,7 +16,13 @@ pub trait App {
 	fn debug_menu(&mut self, micro: &mut Micro, ui: &mut crate::egui::Ui) {}
 
 	/// A callback for rendering egui components in general.
-	fn debug_ui(&mut self, micro: &mut Micro, egui_ctx: &crate::egui::Context) {}
+	fn debug_ui(
+		&mut self,
+		micro: &mut Micro,
+		egui_ctx: &crate::egui::Context,
+		ui: &mut crate::egui::Ui,
+	) {
+	}
 
 	/// Called when various events occur.
 	fn event(&mut self, micro: &mut Micro, event: Event) {}

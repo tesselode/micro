@@ -65,9 +65,14 @@ impl App for Game {
 		self.scene_manager.debug_menu(micro, ui, &mut self.globals)
 	}
 
-	fn debug_ui(&mut self, micro: &mut Micro, egui_ctx: &micro::egui::Context) {
+	fn debug_ui(
+		&mut self,
+		micro: &mut Micro,
+		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
+	) {
 		self.scene_manager
-			.debug_ui(micro, egui_ctx, &mut self.globals)
+			.debug_ui(micro, egui_ctx, ui, &mut self.globals)
 	}
 
 	fn event(&mut self, micro: &mut Micro, event: Event) {

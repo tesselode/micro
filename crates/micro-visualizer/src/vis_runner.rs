@@ -238,7 +238,12 @@ impl App for VisRunner {
 		self.render_main_menu_contents(micro, ui)
 	}
 
-	fn debug_ui(&mut self, micro: &mut Micro, egui_ctx: &micro::egui::Context) {
+	fn debug_ui(
+		&mut self,
+		micro: &mut Micro,
+		egui_ctx: &micro::egui::Context,
+		_ui: &mut micro::egui::Ui,
+	) {
 		self.render_rendering_window(micro, egui_ctx);
 		self.visualizer.ui(micro, egui_ctx, self.vis_info());
 	}

@@ -33,12 +33,14 @@ impl<Globals, EcsContext, EcsEvent> Ecs<Globals, EcsContext, EcsEvent> {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 		ecs_ctx: &mut EcsContext,
 	) {
 		self.systems.debug_ui(
 			micro,
 			egui_ctx,
+			ui,
 			globals,
 			ecs_ctx,
 			&mut self.world,

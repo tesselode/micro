@@ -132,7 +132,7 @@ where
 					});
 				});
 				if visible {
-					app.debug_ui(&mut micro, &egui_ctx);
+					app.debug_ui(&mut micro, &egui_ctx, ui);
 				}
 			}
 		});

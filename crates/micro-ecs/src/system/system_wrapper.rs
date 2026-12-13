@@ -40,6 +40,7 @@ impl<Globals, EcsContext, EcsEvent> SystemWrapper<Globals, EcsContext, EcsEvent>
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 		ecs_ctx: &mut EcsContext,
 		world: &mut World,
@@ -49,7 +50,7 @@ impl<Globals, EcsContext, EcsEvent> SystemWrapper<Globals, EcsContext, EcsEvent>
 			return;
 		}
 		self.system
-			.debug_ui(micro, egui_ctx, globals, ecs_ctx, world, queues);
+			.debug_ui(micro, egui_ctx, ui, globals, ecs_ctx, world, queues);
 	}
 
 	pub fn event(

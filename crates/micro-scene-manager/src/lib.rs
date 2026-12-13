@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use micro::{Micro, Event};
+use micro::{Event, Micro};
 
 #[allow(unused_variables)]
 pub trait Scene<Globals> {
@@ -24,6 +24,7 @@ pub trait Scene<Globals> {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 	) {
 	}
@@ -71,9 +72,10 @@ impl<Globals> SceneManager<Globals> {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 	) {
-		self.current_scene().debug_ui(micro, egui_ctx, globals)
+		self.current_scene().debug_ui(micro, egui_ctx, ui, globals)
 	}
 
 	pub fn event(&mut self, micro: &mut Micro, globals: &mut Globals, event: Event) {

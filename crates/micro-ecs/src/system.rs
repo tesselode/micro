@@ -26,6 +26,7 @@ pub trait System<Globals, EcsContext, EcsEvent> {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 		ecs_ctx: &mut EcsContext,
 		world: &mut World,
@@ -159,13 +160,14 @@ impl<Globals, EcsContext, EcsEvent> Systems<Globals, EcsContext, EcsEvent> {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 		ecs_ctx: &mut EcsContext,
 		world: &mut World,
 		queues: &mut Queues<EcsEvent>,
 	) {
 		for system in &mut self.0 {
-			system.debug_ui(micro, egui_ctx, globals, ecs_ctx, world, queues);
+			system.debug_ui(micro, egui_ctx, ui, globals, ecs_ctx, world, queues);
 		}
 		self.dispatch_ecs_events(micro, globals, ecs_ctx, world, queues);
 	}

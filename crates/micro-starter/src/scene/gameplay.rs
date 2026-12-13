@@ -39,10 +39,11 @@ impl Scene<Globals> for Gameplay {
 		&mut self,
 		micro: &mut Micro,
 		egui_ctx: &micro::egui::Context,
+		ui: &mut micro::egui::Ui,
 		globals: &mut Globals,
 	) {
 		self.ecs
-			.debug_ui(micro, egui_ctx, globals, &mut self.gameplay_ctx);
+			.debug_ui(micro, egui_ctx, ui, globals, &mut self.gameplay_ctx);
 	}
 
 	fn event(&mut self, micro: &mut Micro, globals: &mut Globals, event: &Event) {

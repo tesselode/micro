@@ -114,25 +114,27 @@ where
 		// create egui UI
 		let span = tracy_client::span!("create egui UI");
 		let egui_input = egui_raw_input(&micro, &events, delta_time);
-		let egui_output = egui_ctx.run_ui(egui_input, |ui| {
+		let egui_output = egui_ctx.run_pass(egui_input, |egui_ctx| {
 			if let DevToolsState::Enabled { visible } = micro.dev_tools_state {
-				Panel::top("main_menu").show(ui, |ui| {
-					egui::MenuBar::new().ui(ui, |ui| {
-						app.debug_menu(&mut micro, ui);
-						ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-							if let Some(stats) = app.debug_stats(&mut micro) {
-								for (i, stat) in stats.iter().enumerate() {
-									if i > 0 {
-										ui.separator();
+				egui_ctx.root_ui(|ui| {
+					Panel::top("main_menu").show(ui, |ui| {
+						egui::MenuBar::new().ui(ui, |ui| {
+							app.debug_menu(&mut micro, ui);
+							ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+								if let Some(stats) = app.debug_stats(&mut micro) {
+									for (i, stat) in stats.iter().enumerate() {
+										if i > 0 {
+											ui.separator();
+										}
+										ui.label(stat);
 									}
-									ui.label(stat);
 								}
-							}
+							});
 						});
 					});
 				});
 				if visible {
-					app.debug_ui(&mut micro, &egui_ctx);
+					app.debug_ui(&mut micro, egui_ctx);
 				}
 			}
 		});

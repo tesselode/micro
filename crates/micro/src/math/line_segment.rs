@@ -20,6 +20,13 @@ impl LineSegment {
 		}
 	}
 
+	pub fn from_midpoint_angle_length(midpoint: impl Into<Vec2>, angle: f32, length: f32) -> Self {
+		let midpoint = midpoint.into();
+		let start = midpoint - length / 2.0 * Vec2::from_angle(angle);
+		let end = midpoint + length / 2.0 * Vec2::from_angle(angle);
+		Self::new(start, end)
+	}
+
 	/// The point halfway from the start to the end point.
 	pub fn midpoint(self) -> Vec2 {
 		(self.start + self.end) / 2.0

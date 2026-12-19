@@ -13,7 +13,7 @@ exhaust = { version = "0.2.1", optional = true }
 generational-arena = "0.2.9"
 glam = { version = "0.34.1", features = ["bytemuck"] }
 image = { version = "0.25.0", default-features = false }
-itertools = "0.15.0"
+itertools = "0.16.0"
 lyon_tessellation = "1.0.15"
 palette = { version = "0.7.6", default-features = false, features = [
     "std",

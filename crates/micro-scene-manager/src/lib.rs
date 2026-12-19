@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use micro::{Micro, Event};
+use micro::{Event, Micro};
 
 #[allow(unused_variables)]
 pub trait Scene<Globals> {
@@ -41,6 +41,10 @@ pub trait Scene<Globals> {
 	fn resume(&mut self, micro: &mut Micro, globals: &mut Globals) {}
 
 	fn leave(&mut self, micro: &mut Micro, globals: &mut Globals) {}
+
+	fn request_exit(&mut self, micro: &mut Micro, globals: &mut Globals) -> bool {
+		true
+	}
 }
 
 pub struct SceneManager<Globals> {
@@ -100,6 +104,10 @@ impl<Globals> SceneManager<Globals> {
 
 	pub fn post_draw(&mut self, micro: &mut Micro, globals: &mut Globals) {
 		self.current_scene().post_draw(micro, globals)
+	}
+
+	pub fn request_exit(&mut self, micro: &mut Micro, globals: &mut Globals) -> bool {
+		self.current_scene().request_exit(micro, globals)
 	}
 
 	fn current_scene(&mut self) -> &mut Box<dyn Scene<Globals>> {

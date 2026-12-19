@@ -32,4 +32,8 @@ pub trait App {
 	/// Called on every tick of the game loop after drawing operations have been presented
 	/// to the screen.
 	fn post_draw(&mut self, micro: &mut Micro) {}
+
+	fn request_exit(&mut self, micro: &mut Micro) -> bool {
+		true
+	}
 }

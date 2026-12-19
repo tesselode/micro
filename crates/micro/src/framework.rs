@@ -154,7 +154,7 @@ where
 		{
 			match event {
 				Event::WindowSizeChanged(size) => micro.graphics.resize(size),
-				Event::Exited => micro.should_quit = true,
+				Event::Exited => micro.should_quit = app.request_exit(&mut micro),
 				Event::KeyPressed {
 					key: Scancode::F1, ..
 				} => {

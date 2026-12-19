@@ -94,4 +94,8 @@ impl App for Game {
 	fn post_draw(&mut self, micro: &mut Micro) {
 		self.scene_manager.post_draw(micro, &mut self.globals)
 	}
+
+	fn request_exit(&mut self, micro: &mut Micro) -> bool {
+		self.scene_manager.request_exit(micro, &mut self.globals)
+	}
 }

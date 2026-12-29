@@ -67,7 +67,8 @@ impl TextContext {
 		self.glyphs
 			.get(&cache_key)
 			.map(|allocation| GlyphInfo {
-				texture_rect: etagere_rectangle_to_irect(allocation.allocation.rectangle),
+				texture_rect: etagere_rectangle_to_irect(allocation.allocation.rectangle)
+					.padded((-PADDING, -PADDING)),
 				offset: allocation.offset,
 			})
 			.or_else(|| self.insert_glyph_rect(device, queue, cache_key))
